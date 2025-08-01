@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://bdiujq2wuh5u8"]
+
+[ext_resource type="Texture2D" uid="uid://by074n5epcvp4" path="res://textures/bubbles/thought_bubble-Sheet.png" id="1_rgg5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3uuk"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx0ci"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jnlt"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0n1b"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyql0"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiuw5"]
+atlas = ExtResource("1_rgg5x")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qaduv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3uuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx0ci")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_8jnlt")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_b0n1b")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_tyql0")
+}, {
+"duration": 15.0,
+"texture": SubResource("AtlasTexture_wiuw5")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="ThoughtBubble" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_qaduv")
+autoplay = "default"

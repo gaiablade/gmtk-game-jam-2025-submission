@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4xcqt546y4wg"]
+
+[ext_resource type="Script" uid="uid://cdg1wvnk03knd" path="res://objects/skateboard.gd" id="1_koxfy"]
+[ext_resource type="Texture2D" uid="uid://ds43mxhm4puyf" path="res://textures/objects/skateboard.png" id="1_s0eyg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0eyg"]
+size = Vector2(14, 5)
+
+[node name="Skateboard" type="AnimatableBody2D"]
+script = ExtResource("1_koxfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_s0eyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_s0eyg")

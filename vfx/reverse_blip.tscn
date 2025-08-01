@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnovhuek51cgh"]
+
+[ext_resource type="Texture2D" uid="uid://c7s41d7vxg071" path="res://textures/vfx/blip-Sheet.png" id="1_vpp8w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihwkq"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of2a5"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(96, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b5xw"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glvqj"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekbck"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8capb"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cawt"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjk5i"]
+atlas = ExtResource("1_vpp8w")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nbdf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihwkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_of2a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b5xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glvqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekbck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8capb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cawt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjk5i")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="ReverseBlip" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_1nbdf")
+autoplay = "default"

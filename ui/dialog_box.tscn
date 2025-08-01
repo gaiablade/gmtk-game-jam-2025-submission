@@ -1,0 +1,130 @@
+[gd_scene load_steps=16 format=3 uid="uid://cdbwumy6aaf8g"]
+
+[ext_resource type="Script" uid="uid://c3i0svc1ut681" path="res://ui/dialog_box.gd" id="1_m0eb4"]
+[ext_resource type="FontFile" uid="uid://c8osvaru3sjty" path="res://fonts/monogram.ttf" id="2_8xq0l"]
+[ext_resource type="Texture2D" uid="uid://usaba55qgybv" path="res://textures/ui/dialog_box.png" id="2_t4xvu"]
+[ext_resource type="Texture2D" uid="uid://qjo5blcxniuh" path="res://textures/player/player_portrait.png" id="4_gegfo"]
+[ext_resource type="Texture2D" uid="uid://crsq6gex4fry4" path="res://textures/ui/dialog_indicator-Sheet.png" id="5_xkf1p"]
+
+[sub_resource type="Theme" id="Theme_t4xvu"]
+Label/font_sizes/font_size = 48
+Label/fonts/font = ExtResource("2_8xq0l")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkf1p"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8xdc"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmqj0"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq5tq"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apead"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ettqf"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wabtd"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i3ur"]
+atlas = ExtResource("5_xkf1p")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dbrde"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_xkf1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8xdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmqj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq5tq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apead")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ettqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wabtd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i3ur")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="DialogBox" type="CanvasLayer"]
+script = ExtResource("1_m0eb4")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_t4xvu")
+texture = ExtResource("2_t4xvu")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect/HBoxContainer"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+texture = ExtResource("4_gegfo")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Label" type="Label" parent="NinePatchRect/HBoxContainer/MarginContainer"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="NinePatchRect/HBoxContainer"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NinePatchRect/HBoxContainer/MarginContainer2"]
+position = Vector2(7, 162)
+sprite_frames = SubResource("SpriteFrames_dbrde")
+autoplay = "default"

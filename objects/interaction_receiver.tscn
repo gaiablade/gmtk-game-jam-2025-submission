@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://pdty1kmwxbfn"]
+
+[ext_resource type="Script" uid="uid://bruqgx13ukdlv" path="res://objects/interaction_receiver.gd" id="1_kxvry"]
+
+[node name="Interaction Receiver" type="Area2D"]
+script = ExtResource("1_kxvry")

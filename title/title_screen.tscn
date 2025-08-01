@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsocgthb8ph1c"]
+
+[ext_resource type="Texture2D" uid="uid://drwqsvq5xa0gk" path="res://textures/title/title.png" id="1_snjg7"]
+[ext_resource type="Script" uid="uid://q08f7rhkuxo2" path="res://title/title_screen.gd" id="1_wvfy4"]
+
+[node name="TitleScreen" type="CanvasLayer"]
+script = ExtResource("1_wvfy4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_snjg7")
+offset = Vector2(576, 324)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0)

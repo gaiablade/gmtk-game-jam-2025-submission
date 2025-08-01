@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://cf5rtuyl4jxkj"]
+
+[ext_resource type="PackedScene" uid="uid://pdty1kmwxbfn" path="res://objects/interaction_receiver.tscn" id="1_j7xx1"]
+[ext_resource type="Script" uid="uid://b0w5gq5uehx0g" path="res://objects/door.gd" id="1_khffo"]
+[ext_resource type="Texture2D" uid="uid://dgnl7td5e34hv" path="res://textures/door/door.png" id="2_khffo"]
+[ext_resource type="PackedScene" uid="uid://cg65oe38435uu" path="res://objects/interaction_bubble.tscn" id="4_4hvcy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7xx1"]
+size = Vector2(16, 26)
+
+[node name="Door" type="Node2D"]
+z_index = -1
+script = ExtResource("1_khffo")
+
+[node name="Interaction Receiver" parent="." instance=ExtResource("1_j7xx1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction Receiver"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_j7xx1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_khffo")
+
+[node name="InteractionBubble" parent="." instance=ExtResource("4_4hvcy")]
+visible = false
+position = Vector2(0, -12)
+
+[connection signal="area_entered" from="Interaction Receiver" to="." method="_on_interaction_receiver_area_entered"]
+[connection signal="area_exited" from="Interaction Receiver" to="." method="_on_interaction_receiver_area_exited"]
+[connection signal="on_interact" from="Interaction Receiver" to="." method="_on_interaction_receiver_interact"]
